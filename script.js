@@ -38,6 +38,14 @@ function initNavbar() {
     });
   });
 
+  // Close menu when clicking outside
+  document.addEventListener("click", function (e) {
+    if (!navbar.contains(e.target)) {
+      toggle.classList.remove("open");
+      menu.classList.remove("open");
+    }
+  });
+
   function updateActiveLink() {
     const sections = document.querySelectorAll('section[id], div[id="hero"]');
     let current = "";

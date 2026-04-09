@@ -178,6 +178,8 @@ nav#navbar {
   padding: 12px 0;
   transition: all 0.3s ease;
   border-bottom: 2px solid transparent;
+  /* needed so the mobile dropdown positions relative to navbar */
+  overflow: visible;
 }
 nav#navbar.scrolled {
   box-shadow: 0 4px 20px rgba(26, 122, 191, 0.12);
@@ -191,6 +193,7 @@ nav#navbar.scrolled {
   align-items: center;
   justify-content: space-between;
   gap: 16px;
+  position: relative;
 }
 .nav-brand {
   display: flex;
@@ -2304,20 +2307,110 @@ footer#footer {
 /* =========================================
    RESPONSIVE
    ========================================= */
+
+/* --- Tablet (768px–1023px) --- */
+@media (min-width: 768px) and (max-width: 1023px) {
+  .nav-inner {
+    gap: 10px;
+  }
+  .nav-menu a {
+    font-size: 0.72rem;
+    padding: 6px 7px;
+  }
+  .programs-grid-6 {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .teachers-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .medals-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .news-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+  .gallery-grid {
+    columns: 2;
+  }
+  .footer-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+  .tentang-row-1,
+  .tentang-row-2 {
+    gap: 28px;
+  }
+}
+
+/* --- Mobile (≤767px) --- */
 @media (max-width: 767px) {
+  /* Navbar mobile */
+  .nav-toggle {
+    display: flex;
+  }
+  .nav-cta {
+    display: none;
+  }
+  .nav-menu {
+    display: none;
+    position: fixed;
+    top: 64px;
+    left: 0;
+    right: 0;
+    background: #fff;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0;
+    padding: 12px 0 16px;
+    box-shadow: 0 8px 24px rgba(26, 122, 191, 0.14);
+    border-top: 1px solid rgba(26, 122, 191, 0.08);
+    z-index: 998;
+  }
+  .nav-menu.open {
+    display: flex;
+  }
+  .nav-menu a {
+    font-size: 0.92rem;
+    padding: 11px 24px;
+    border-radius: 0;
+    white-space: normal;
+  }
+  .nav-menu a:hover,
+  .nav-menu a.active {
+    background: rgba(255, 112, 67, 0.08);
+    padding-left: 28px;
+  }
+
+  /* General */
   .section {
-    padding: 60px 0;
+    padding: 56px 0;
+  }
+  .container {
+    padding: 0 16px;
   }
   #fun-bar {
-    margin-top: 60px;
+    margin-top: 64px;
   }
+
+  /* Hero */
   .hero-inner {
     grid-template-columns: 1fr;
-    padding: 72px 20px 56px;
-    gap: 28px;
+    padding: 56px 16px 56px;
+    gap: 24px;
   }
   .hero-slider-wrap {
     order: -1;
+  }
+  .hero-title {
+    font-size: clamp(1.6rem, 7vw, 2.2rem);
+  }
+  .hero-cta {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+  }
+  .hero-cta .btn {
+    width: 100%;
+    justify-content: center;
   }
   .deco-3,
   .deco-4 {
@@ -2327,25 +2420,41 @@ footer#footer {
   .cloud-5 {
     display: none;
   }
+
+  /* Tentang */
   .tentang-row-1,
   .tentang-row-2 {
     grid-template-columns: 1fr;
-    gap: 28px;
+    gap: 24px;
+  }
+
+  /* Stat Bubbles */
+  .stats-bubbles {
+    gap: 16px;
+    padding: 36px 0;
   }
   .stat-bubble {
-    width: 110px;
-    height: 110px;
+    width: 100px;
+    height: 100px;
   }
   .bubble-number {
-    font-size: 1.8rem;
+    font-size: 1.5rem;
   }
+  .bubble-label {
+    font-size: 0.6rem;
+  }
+
+  /* Program & Fasilitas */
   .programs-grid-6 {
     grid-template-columns: 1fr 1fr;
-    gap: 14px;
+    gap: 12px;
   }
   .facilities-grid {
     grid-template-columns: 1fr 1fr;
+    gap: 12px;
   }
+
+  /* Org Chart */
   .org-branches {
     flex-direction: column;
     align-items: center;
@@ -2354,29 +2463,44 @@ footer#footer {
   .org-branches::before {
     display: none;
   }
+
+  /* Guru */
   .teachers-grid {
     grid-template-columns: repeat(2, 1fr);
-    gap: 16px;
+    gap: 14px;
   }
   .guru-circle-wrap {
-    width: 130px;
-    height: 130px;
+    width: 120px;
+    height: 120px;
   }
+
+  /* Kesiswaan */
   .activity-grid {
     grid-template-columns: 1fr 1fr;
+    gap: 12px;
   }
+
+  /* Prestasi */
   .medals-grid {
     grid-template-columns: 1fr 1fr;
+    gap: 12px;
   }
+
+  /* Berita */
   .news-grid {
     grid-template-columns: 1fr;
   }
   .news-side-grid {
     grid-template-columns: 1fr;
   }
+
+  /* Galeri */
   .gallery-grid {
     columns: 2;
+    column-gap: 10px;
   }
+
+  /* Testimonial */
   .testimonial-bubble {
     flex-direction: column;
     align-items: center;
@@ -2387,6 +2511,8 @@ footer#footer {
   .speech-bubble {
     border-radius: 20px;
   }
+
+  /* Kontak */
   .lokasi-grid {
     grid-template-columns: 1fr;
   }
@@ -2396,33 +2522,97 @@ footer#footer {
   .form-row {
     grid-template-columns: 1fr;
   }
+
+  /* Footer */
   .footer-grid {
     grid-template-columns: 1fr;
   }
+
+  /* Lightbox */
   #lb-prev {
-    left: -10px;
+    left: 4px;
   }
   #lb-next {
-    right: -10px;
+    right: 4px;
   }
 }
-@media (min-width: 768px) and (max-width: 1023px) {
-  .programs-grid-6 {
-    grid-template-columns: repeat(2, 1fr);
+
+/* --- Layar sangat kecil (≤480px) --- */
+@media (max-width: 480px) {
+  .container {
+    padding: 0 14px;
   }
+  .section {
+    padding: 48px 0;
+  }
+
+  /* Navbar brand – potong subtitle di layar kecil */
+  .nav-school-name span {
+    display: none;
+  }
+
+  /* Hero */
+  .hero-inner {
+    padding: 48px 14px 48px;
+  }
+  .hero-title {
+    font-size: clamp(1.4rem, 8vw, 2rem);
+  }
+  .hero-tagline {
+    font-size: 0.9rem;
+  }
+  .mini-badge {
+    font-size: 0.72rem;
+    padding: 4px 10px;
+  }
+
+  /* Stat bubbles – 2 kolom */
+  .stats-bubbles {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+    padding: 28px 0;
+  }
+  .stat-bubble {
+    width: 100%;
+    height: 110px;
+    border-radius: 20px;
+  }
+
+  /* Programs & Fasilitas – 1 kolom */
+  .programs-grid-6 {
+    grid-template-columns: 1fr;
+  }
+  .facilities-grid {
+    grid-template-columns: 1fr;
+  }
+
+  /* Guru – 1 kolom */
   .teachers-grid {
-    grid-template-columns: repeat(2, 1fr);
+    grid-template-columns: 1fr;
+  }
+
+  /* Kesiswaan & Prestasi – 1 kolom */
+  .activity-grid {
+    grid-template-columns: 1fr;
   }
   .medals-grid {
-    grid-template-columns: repeat(2, 1fr);
+    grid-template-columns: 1fr;
   }
-  .news-grid {
-    grid-template-columns: 1fr 1fr;
-  }
+
+  /* Galeri – 1 kolom */
   .gallery-grid {
-    columns: 2;
+    columns: 1;
   }
-  .footer-grid {
-    grid-template-columns: 1fr 1fr;
+
+  /* Section header */
+  .section-header h2 {
+    font-size: clamp(1.3rem, 6vw, 1.8rem);
+  }
+
+  /* Buttons */
+  .btn {
+    font-size: 0.88rem;
+    padding: 11px 22px;
   }
 }
